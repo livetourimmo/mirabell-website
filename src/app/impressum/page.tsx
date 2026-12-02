@@ -172,6 +172,37 @@ export default function ImpressumPage() {
                           </span>
                         ))}
                       </p>
+                      {partner.telefon ? (
+                        <p className="mt-4 text-left! text-sm">
+                          <span className="block">
+                            Telefon:{" "}
+                            <a href={partner.telefonHref} className="hover:text-primary">
+                              {partner.telefon}
+                            </a>
+                          </span>
+                          {partner.email && (
+                            <span className="block">
+                              E-Mail:{" "}
+                              <a href={`mailto:${partner.email}`} className="hover:text-primary">
+                                {partner.email}
+                              </a>
+                            </span>
+                          )}
+                          {partner.domain && (
+                            <span className="block">
+                              Web:{" "}
+                              <a
+                                href={`https://${partner.domain}`}
+                                target="_blank"
+                                rel="noopener"
+                                className="hover:text-primary"
+                              >
+                                {partner.domain}
+                              </a>
+                            </span>
+                          )}
+                        </p>
+                      ) : (
                       <p className="mt-1.5 flex flex-col text-left! text-sm">
                         {partner.email && (
                           <a
@@ -192,6 +223,7 @@ export default function ImpressumPage() {
                           </a>
                         )}
                       </p>
+                      )}
                     </div>
                   ))}
                 </div>

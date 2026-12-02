@@ -29,6 +29,9 @@ export interface Projektbeteiligte {
   email?: string;
   /** Ohne Protokoll — wird als sichtbarer Linktext verwendet. */
   domain?: string;
+  /** Mit Telefon erscheinen die Kontaktzeilen beschriftet (Telefon, E-Mail, Web). */
+  telefon?: string;
+  telefonHref?: string;
 }
 
 /**
@@ -67,8 +70,11 @@ export const PROJEKTBETEILIGTE: readonly Projektbeteiligte[] = [
   {
     rolle: "Konzept & Realisierung Website",
     name: "liveTour Immobilienmarketing GmbH",
-    adresse: ["Wellhauserweg 41a", "8500 Frauenfeld"],
-    domain: "livetour.ch",
+    adresse: ["Wellhauserweg 41a", "8500 Frauenfeld", "Schweiz"],
+    telefon: "071 575 23 17",
+    telefonHref: "tel:+41715752317",
+    email: "info@livetour.ch",
+    domain: "www.livetour.ch",
   },
 ] as const;
 

@@ -445,7 +445,7 @@ export default function DatenschutzPage() {
                   technischen Versand der Kontaktformular-E-Mail über Resend, bei der
                   Nutzung von Google Analytics (Google kann Daten in die USA
                   übermitteln) sowie — sofern Sie einwilligen — beim Laden des
-                  virtuellen Rundgangs und der Umgebungskarte. Die Vereinigten Staaten verfügen nach Einschätzung des
+                  virtuellen Rundgangs. Die Vereinigten Staaten verfügen nach Einschätzung des
                   Schweizerischen Bundesrates und der Europäischen Kommission über keinen
                   generell angemessenen Datenschutz. Wir stützen solche Übermittlungen
                   daher auf Standarddatenschutzklauseln beziehungsweise auf Ihre

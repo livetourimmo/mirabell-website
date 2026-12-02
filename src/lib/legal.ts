@@ -222,14 +222,16 @@ export const EMBEDS: Record<EmbedId, EmbedDienst> = {
   karte: {
     id: "karte",
     titel: "Interaktive Umgebungskarte",
-    anbieter: "Atlist (Atlist Inc.)",
-    sitz: "Vereinigte Staaten",
-    host: "my.atlist.com",
+    // Lagekarte von liveTour (seit 2026-12-02 statt Atlist): gehostet bei Vercel
+    // (fra1), Kartenkacheln und Schriften von swisstopo (vectortiles.geo.admin.ch).
+    anbieter: "liveTour Immobilienmarketing GmbH",
+    sitz: "Schweiz",
+    host: "map.livetour.ch",
     zweck: "Karte mit dem Standort von Mirabell und Punkten in der Umgebung.",
     drittdienste:
-      "Bindet beim Laden zusätzlich Google Maps, Google Tag Manager, Google Analytics, DoubleClick (Google-Werbenetzwerk), Segment, Heap Analytics und Sentry ein. Die Karte kann ausserdem den Standort des Geräts abfragen — das geschieht nur, wenn Sie die Abfrage im Browser ausdrücklich erlauben.",
-    setztCookies: true,
-    datenschutz: "https://www.atlist.com/privacy",
+      "Lädt keine Werbe- oder Analysedienste nach. Die Karte wird über Vercel (Serverregion Frankfurt am Main) ausgeliefert; Kartengrundlage und Luftbild stammen vom Bundesamt für Landestopografie swisstopo, die Orte aus OpenStreetMap und vom Bundesamt für Verkehr. Beim Laden erhalten Vercel und swisstopo die IP-Adresse und Angaben zum Browser.",
+    setztCookies: false,
+    datenschutz: "https://www.livetour.ch/datenschutz",
     einwilligungspflichtig: true,
     vorschau: {
       src: "/images/lage-mirabell.jpg",
@@ -251,4 +253,4 @@ export const FREIE_EMBEDS = EMBED_LISTE.filter((d) => !d.einwilligungspflichtig)
 export const STAND = "27. Oktober 2026";
 
 /** Stand der Datenschutzerklärung, wenn nur sie geändert wurde (Impressum behält STAND). */
-export const DATENSCHUTZ_STAND = "18. November 2026";
+export const DATENSCHUTZ_STAND = "2. Dezember 2026";

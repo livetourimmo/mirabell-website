@@ -103,21 +103,20 @@ export default function LagePage() {
           </div>
         </section>
 
-        {/* INTERAKTIVE KARTE (ATLIST) */}
+        {/* INTERAKTIVE KARTE (Lagekarte map.livetour.ch, seit 2026-12-02 statt Atlist) */}
         <section className="shell pb-section-mobile md:pb-section">
           <Reveal>
             <ConsentEmbed id="karte" className="min-h-[420px] rounded-[var(--radius-base)]">
               <div className="overflow-hidden rounded-[var(--radius-base)] border border-border">
                 <iframe
-                  src="https://my.atlist.com/map/8ab23f36-b8e8-441a-9f3e-facb99afe6d7?share=true"
-                  allow="geolocation 'self' https://my.atlist.com"
+                  src="https://map.livetour.ch/k/mirabell-gommiswald"
+                  title="Lagekarte Mirabell, Uetliburg"
+                  allow="fullscreen"
                   width="100%"
                   height="700"
                   loading="lazy"
-                  frameBorder="0"
-                  scrolling="no"
-                  allowFullScreen
-                  id="atlist-embed"
+                  style={{ border: 0 }}
+                  id="lagekarte"
                   className="block w-full"
                 />
               </div>

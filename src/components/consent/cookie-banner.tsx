@@ -48,8 +48,8 @@ export function CookieBanner() {
               </p>
               <p className="mt-1.5 text-left! text-sm text-primary">
                 Google Analytics misst im Einwilligungsmodus; dabei erhält Google Ihre
-                IP-Adresse. Cookies setzt Google erst mit Ihrer Zustimmung, ebenso laden
-                Karte und 360°-Rundgang erst dann. Preise und Grundrisse bleiben immer
+                IP-Adresse. Cookies setzt Google erst mit Ihrer Zustimmung, ebenso lädt
+                der 360°-Rundgang erst dann. Preise und Grundrisse bleiben immer
                 verfügbar. Ihre Auswahl ist jederzeit unter Einstellungen änderbar.
               </p>
             </div>
@@ -188,7 +188,7 @@ function Einstellungen({
             erfasst Google Seitenaufrufe und Nutzungsdaten mit Analyse-Cookies. Eine
             Verarbeitung in den USA ist möglich. Werbefunktionen sind deaktiviert. Ein
             Widerruf löscht die Analyse-Cookies.
-            Die Freigabe eines einzelnen Rundgangs oder einer Karte aktiviert unsere
+            Die Freigabe eines einzelnen Rundgangs aktiviert unsere
             Website-Analyse nicht.
           </p>
           <ul className="mt-5 flex flex-col gap-4 border-t border-border pt-5">

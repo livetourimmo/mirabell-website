@@ -229,10 +229,13 @@ export const EMBEDS: Record<EmbedId, EmbedDienst> = {
     host: "map.livetour.ch",
     zweck: "Karte mit dem Standort von Mirabell und Punkten in der Umgebung.",
     drittdienste:
-      "Lädt keine Werbe- oder Analysedienste nach. Die Karte wird über Vercel (Serverregion Frankfurt am Main) ausgeliefert; Kartengrundlage und Luftbild stammen vom Bundesamt für Landestopografie swisstopo, die Orte aus OpenStreetMap und vom Bundesamt für Verkehr. Beim Laden erhalten Vercel und swisstopo die IP-Adresse und Angaben zum Browser.",
+      "Lädt keine Werbe- oder Analysedienste nach. Die Karte wird beim Aufruf der Seite «Lage» direkt von map.livetour.ch geladen (Hosting Vercel, Serverregion Frankfurt am Main). Die Kartenkacheln kommen vom Bundesamt für Landestopografie swisstopo (vectortiles.geo.admin.ch), die Orte aus OpenStreetMap und vom Bundesamt für Verkehr. Dabei wird technisch die IP-Adresse an Vercel und swisstopo übermittelt; kein Tracking.",
     setztCookies: false,
     datenschutz: "https://www.livetour.ch/datenschutz",
-    einwilligungspflichtig: true,
+    // Seit 2026-12-02 ohne Einwilligung (Auftrag Kushtrim): keine Cookies, kein Tracking.
+    einwilligungspflichtig: false,
+    begruendung:
+      "Die Lagekarte stammt von liveTour, die diese Website ohnehin in unserem Auftrag technisch betreibt. Sie speichert nichts auf Ihrem Gerät und bindet keine Analyse- oder Werbedienste ein; die Kartenkacheln liefert das Bundesamt für Landestopografie swisstopo. Sie wird deshalb immer angezeigt.",
     vorschau: {
       src: "/images/lage-mirabell.jpg",
       alt: "Blick über Uetliburg Richtung Obersee, der Standort von Mirabell ist markiert",

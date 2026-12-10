@@ -1,5 +1,6 @@
 import { pageMetadata, SITE_URL, SITE_DESCRIPTION } from "@/lib/seo";
 import Image from "next/image";
+import { HeroBild } from "@/components/hero-bild";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Nav } from "@/components/nav";
@@ -109,14 +110,10 @@ export default function Home() {
         {/* HERO — vollflächiges Bild, Titel & Informationen darunter statt darauf.
             Kein Text auf dem Foto → keine Verlauf-/Lesbarkeits-Kompromisse nötig. */}
         <section className="relative h-screen w-full">
-          <Image
-            src="/images/aussen2.jpg"
+          <HeroBild
+            quer="/images/aussen2.jpg"
+            hoch="/images/aussen2-hoch.jpg"
             alt="Architektur-Visualisierung Mirabell, Luftaufnahme von Haus A und Haus B im Dorfkern von Uetliburg"
-            fill
-            quality={BILDQUALITAET}
-            priority
-            sizes="100vw"
-            className="object-cover"
           />
         </section>
 
@@ -203,10 +200,10 @@ export default function Home() {
             <Reveal>
               <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[var(--radius-base)]">
                 <Image
-                  src="/images/aussen1-v7.jpg"
+                  src="/images/aussen1-v7-hoch.jpg"
                   alt="Architektur-Visualisierung Mirabell, Strassenansicht von Haus A und Haus B"
                   fill
-                  sizes="(min-width: 1280px) 600px, (min-width: 768px) 50vw, calc(100vw - 40px)"
+                  sizes="(min-width: 1280px) 664px, (min-width: 768px) 50vw, calc(100vw - 40px)"
                   quality={BILDQUALITAET}
                   className="object-cover"
                 />
@@ -270,7 +267,7 @@ export default function Home() {
                   src="/images/lage-mirabell.jpg"
                   alt="Blick über Uetliburg Richtung Obersee, der Standort von Mirabell ist markiert"
                   fill
-                  sizes="(min-width: 1280px) 600px, (min-width: 768px) 50vw, calc(100vw - 40px)"
+                  sizes="(min-width: 1280px) 664px, (min-width: 768px) 50vw, calc(100vw - 40px)"
                   quality={BILDQUALITAET}
                   className="object-cover"
                 />
@@ -335,10 +332,10 @@ export default function Home() {
               <Reveal>
                 <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[var(--radius-base)]">
                   <Image
-                    src="/images/innen6.jpg"
+                    src="/images/innen6-hoch.jpg"
                     alt="Sitzplatz auf der Loggia mit raumhohen Fenstern"
                     fill
-                    sizes="(min-width: 1280px) 600px, (min-width: 768px) 50vw, calc(100vw - 40px)"
+                    sizes="(min-width: 1280px) 664px, (min-width: 768px) 50vw, calc(100vw - 40px)"
                     quality={BILDQUALITAET}
                     className="object-cover"
                   />

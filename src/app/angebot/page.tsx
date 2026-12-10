@@ -1,5 +1,6 @@
 import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
+import { HeroBild } from "@/components/hero-bild";
 import Script from "next/script";
 import { Download } from "lucide-react";
 import { Nav } from "@/components/nav";
@@ -32,14 +33,10 @@ export default function AngebotPage() {
       <main className="flex-1">
         {/* HERO — vollflächiges Bild, Titel & Informationen darunter statt darauf */}
         <section className="relative h-screen w-full">
-          <Image
-            src="/images/aussen4.jpg"
+          <HeroBild
+            quer="/images/aussen4.jpg"
+            hoch="/images/aussen4-hoch.jpg"
             alt="Blick vom Hof zwischen Haus A und Haus B über Uetliburg Richtung Obersee"
-            fill
-            quality={BILDQUALITAET}
-            priority
-            sizes="100vw"
-            className="object-cover"
           />
         </section>
 
@@ -187,10 +184,10 @@ export default function AngebotPage() {
             <Reveal delay={100}>
               <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[var(--radius-base)]">
                 <Image
-                  src="/images/innen4.jpg"
+                  src="/images/innen4-hoch.jpg"
                   alt="Schlafzimmer mit direktem Zugang zum Bad"
                   fill
-                  sizes="(min-width: 1280px) 600px, (min-width: 768px) 50vw, calc(100vw - 40px)"
+                  sizes="(min-width: 1280px) 664px, (min-width: 768px) 50vw, calc(100vw - 40px)"
                   quality={BILDQUALITAET}
                   className="object-cover"
                 />

@@ -31,8 +31,8 @@ export function Footer() {
                   <Image
                     src="/images/Keller_ImmoVermarktung_Logo_RGB-01-Reg.png"
                     alt="Keller ImmoVermarktung GmbH"
-                    width={200}
-                    height={80}
+                    width={135}
+                    height={48}
                     className="h-12 w-auto"
                   />
                 </div>

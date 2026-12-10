@@ -11,16 +11,23 @@ interface GalleryImage {
   alt: string;
   src: string;
   className: string;
+  /** Tatsächlich gezeigte Bildbreite: object-cover vergrössert das Bild, wenn die
+   *  Kachel ein anderes Seitenverhältnis hat (Kachelhöhe × Bildseitenverhältnis). */
+  sizes: string;
 }
 
+// Mobil: 4:3-Kachel über die Inhaltsbreite (100vw − 64px), 16:9-Bild → × 4/3.
+const MOBIL = "calc(133vw - 85px)";
+
 const IMAGES: GalleryImage[] = [
-  { id: "hof-seeblick", alt: "Blick vom Hof zwischen Haus A und Haus B Richtung Obersee", src: "/images/aussen4.jpg", className: "md:col-span-4 md:row-span-2 aspect-[4/3] md:aspect-auto" },
-  { id: "interieur", alt: "Offener Wohn- und Kochbereich mit Seesicht", src: "/images/innen1.jpg", className: "md:col-span-2 aspect-[4/3]" },
-  { id: "aussenansicht", alt: "Architektur-Visualisierung Mirabell, Aussenansicht Haus A und Haus B", src: "/images/aussen2.jpg", className: "md:col-span-2 aspect-[4/3]" },
-  { id: "wohnen-dining", alt: "Wohn- und Essbereich mit Zugang zur Terrasse", src: "/images/innen2.jpg", className: "md:col-span-2 aspect-[4/3]" },
-  { id: "wohnen-kueche", alt: "Wohnbereich mit offener Küche und Balkonzugang", src: "/images/innen3.jpg", className: "md:col-span-2 aspect-[4/3]" },
-  { id: "terrasse", alt: "Sitzplatz auf der Loggia mit Blick in den Wohnbereich", src: "/images/innen6.jpg", className: "md:col-span-2 aspect-[4/3]" },
-  { id: "schlafzimmer", alt: "Schlafzimmer mit direktem Zugang zum Bad", src: "/images/innen4.jpg", className: "md:col-span-6 aspect-[21/9]" },
+  { id: "hof-seeblick", alt: "Blick vom Hof zwischen Haus A und Haus B Richtung Obersee", src: "/images/aussen4.jpg", className: "md:col-span-4 md:row-span-2 aspect-[4/3] md:aspect-auto", sizes: `(min-width: 1680px) 1270px, (min-width: 768px) 77vw, ${MOBIL}` },
+  { id: "interieur", alt: "Offener Wohn- und Kochbereich mit Seesicht", src: "/images/innen1.jpg", className: "md:col-span-2 aspect-[4/3]", sizes: `(min-width: 1680px) 635px, (min-width: 768px) 38vw, ${MOBIL}` },
+  { id: "aussenansicht", alt: "Architektur-Visualisierung Mirabell, Aussenansicht Haus A und Haus B", src: "/images/aussen2.jpg", className: "md:col-span-2 aspect-[4/3]", sizes: `(min-width: 1680px) 635px, (min-width: 768px) 38vw, ${MOBIL}` },
+  { id: "wohnen-dining", alt: "Wohn- und Essbereich mit Zugang zur Terrasse", src: "/images/innen2.jpg", className: "md:col-span-2 aspect-[4/3]", sizes: `(min-width: 1680px) 635px, (min-width: 768px) 38vw, ${MOBIL}` },
+  { id: "wohnen-kueche", alt: "Wohnbereich mit offener Küche und Balkonzugang", src: "/images/innen3.jpg", className: "md:col-span-2 aspect-[4/3]", sizes: `(min-width: 1680px) 635px, (min-width: 768px) 38vw, ${MOBIL}` },
+  { id: "terrasse", alt: "Sitzplatz auf der Loggia mit Blick in den Wohnbereich", src: "/images/innen6.jpg", className: "md:col-span-2 aspect-[4/3]", sizes: `(min-width: 1680px) 635px, (min-width: 768px) 38vw, ${MOBIL}` },
+  { id: "balkon", alt: "Gedeckter Balkon mit Sitzgruppe und Weitsicht über Uetliburg Richtung Obersee", src: "/images/balkon.jpg", className: "md:col-span-3 aspect-[4/3] md:aspect-[16/10]", sizes: `(min-width: 1680px) 790px, (min-width: 768px) 48vw, ${MOBIL}` },
+  { id: "schlafzimmer", alt: "Schlafzimmer mit direktem Zugang zum Bad", src: "/images/innen4.jpg", className: "md:col-span-3 aspect-[4/3] md:aspect-[16/10]", sizes: `(min-width: 1680px) 790px, (min-width: 768px) 48vw, ${MOBIL}` },
 ];
 
 export function Gallery() {
@@ -56,7 +63,7 @@ export function Gallery() {
               src={image.src}
               alt={image.alt}
               fill
-              sizes="(min-width: 768px) 50vw, 100vw"
+              sizes={image.sizes}
               quality={BILDQUALITAET}
               className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
             />
@@ -83,6 +90,7 @@ export function Gallery() {
                 src={active.src}
                 alt={active.alt}
                 fill
+                sizes="(min-width: 1024px) 1024px, 100vw"
                 quality={BILDQUALITAET}
                 className="object-contain"
               />

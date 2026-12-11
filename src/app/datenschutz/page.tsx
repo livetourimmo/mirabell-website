@@ -171,8 +171,9 @@ export default function DatenschutzPage() {
                   DSGVO anwendbar ist: Art. 6 Abs. 1 lit. a DSGVO), für die
                   cookielosen Signale unser berechtigtes Interesse an einer
                   Reichweitenmessung (Art. 6 Abs. 1 lit. f DSGVO). Sie können Ihre
-                  Zustimmung jederzeit über die Cookie-Einstellungen im Footer und
-                  «Nur notwendige» widerrufen. Dabei lehnen wir die Speicherung für
+                  Zustimmung jederzeit über den Knopf «Datenschutz-Einstellungen» unten
+                  rechts oder die Cookie-Einstellungen im Footer und «Nur notwendige»
+                  widerrufen. Dabei lehnen wir die Speicherung für
                   Google Analytics wieder ab und entfernen die von unserer Einbindung
                   verwendeten Analyse-Cookies; danach werden wieder nur cookielose
                   Signale übermittelt. Bereits erhobene
@@ -386,8 +387,14 @@ export default function DatenschutzPage() {
                 </div>
 
                 <Hinweis>
-                  Sie können Ihre Einwilligung jederzeit mit Wirkung für die Zukunft
-                  ändern oder widerrufen: <ConsentEinstellungenLink /> Bereits erfolgte
+                  Ihre Auswahl speichern wir lokal in Ihrem Browser (Local Storage, kein
+                  Cookie); sie gilt zwölf Monate, danach fragen wir erneut. Laden Sie einen
+                  einzelnen Inhalt direkt an seiner Stelle, gilt diese Freigabe nur für den
+                  aktuellen Besuch: Sie wird im Sitzungsspeicher des Browsers vermerkt
+                  (Session Storage) und beim Schliessen des Tabs gelöscht. Sie können Ihre
+                  Einwilligung jederzeit mit Wirkung für die Zukunft ändern oder widerrufen,
+                  über den Knopf «Datenschutz-Einstellungen» unten rechts oder hier:{" "}
+                  <ConsentEinstellungenLink /> Bereits erfolgte
                   Bearbeitungen bleiben davon unberührt. Cookies, die ein Anbieter bereits
                   gesetzt hat, löschen Sie über die Einstellungen Ihres Browsers.
                 </Hinweis>

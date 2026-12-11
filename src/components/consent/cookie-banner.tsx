@@ -50,7 +50,8 @@ export function CookieBanner() {
                 Google Analytics misst im Einwilligungsmodus; dabei erhält Google Ihre
                 IP-Adresse. Cookies setzt Google erst mit Ihrer Zustimmung, ebenso lädt
                 der 360°-Rundgang erst dann. Preise und Grundrisse bleiben immer
-                verfügbar. Ihre Auswahl ist jederzeit unter Einstellungen änderbar.
+                verfügbar. Ihre Auswahl ist jederzeit über den Knopf «Datenschutz-Einstellungen» unten
+                rechts änderbar.
               </p>
             </div>
             <div className="grid shrink-0 grid-cols-2 gap-2 sm:flex sm:items-center">

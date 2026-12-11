@@ -23,7 +23,7 @@ export function GoogleTag() {
 function gtag(){dataLayer.push(arguments);}
 window.gtag=gtag;
 var statistik=false;
-try{var c=JSON.parse(localStorage.getItem('mirabell-consent'));statistik=!!(c&&c.version===2&&c.externeMedien===true);}catch(e){}
+try{var c=JSON.parse(localStorage.getItem('mirabell-consent'));var a=c?Date.now()-new Date(c.zeitpunkt||0).getTime():-1;statistik=!!(c&&c.version===2&&c.externeMedien===true&&a>=0&&a<31536000000);}catch(e){}
 gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:statistik?'granted':'denied',wait_for_update:500});
 gtag('js',new Date());
 gtag('config','${GA_ID}',{allow_google_signals:false,allow_ad_personalization_signals:false,cookie_expires:${60 * 60 * 24 * 365}});`;

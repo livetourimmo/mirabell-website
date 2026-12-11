@@ -262,4 +262,4 @@ export const FREIE_EMBEDS = EMBED_LISTE.filter((d) => !d.einwilligungspflichtig)
 export const STAND = "27. Oktober 2026";
 
 /** Stand der Datenschutzerklärung, wenn nur sie geändert wurde (Impressum behält STAND). */
-export const DATENSCHUTZ_STAND = "2. Dezember 2026";
+export const DATENSCHUTZ_STAND = "11. Dezember 2026";

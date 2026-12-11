@@ -105,7 +105,7 @@ export function ConsentEmbed({ id, children, className = "" }: ConsentEmbedProps
         </Button>
 
         <p className="mt-3 text-center! text-xs text-white/80">
-          Gilt nur für diesen Inhalt und diesen Besuch.
+          Gilt für diesen Besuch.
         </p>
 
         <div className="mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-white/90">
@@ -114,7 +114,7 @@ export function ConsentEmbed({ id, children, className = "" }: ConsentEmbedProps
             onClick={alleAkzeptieren}
             className="underline underline-offset-2 hover:text-white"
           >
-            Externe Inhalte immer erlauben
+            Statistik und externe Inhalte immer erlauben
           </button>
           <a
             href={dienst.datenschutz}

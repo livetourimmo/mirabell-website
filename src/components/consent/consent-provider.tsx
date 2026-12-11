@@ -34,6 +34,13 @@ import { EMBEDS, type EmbedId } from "@/lib/legal";
 /** Hochzählen, wenn sich die eingebundenen Dienste ändern — fragt erneut nach. */
 const CONSENT_VERSION = 2;
 const STORAGE_KEY = "mirabell-consent";
+/** Nach dieser Zeit verfällt der Entscheid und der Banner fragt erneut. */
+const GUELTIG_TAGE = 365;
+/**
+ * Freigaben einzelner Inhalte («… laden» im Platzhalter) gelten für den Besuch:
+ * im sessionStorage, über alle Unterseiten, bis der Tab geschlossen wird.
+ */
+const BESUCH_KEY = "mirabell-consent-besuch";
 
 interface StoredConsent {
   version: number;
@@ -47,7 +54,7 @@ interface ConsentContextValue {
   /** true, wenn noch nie entschieden wurde — dann zeigt der Banner. */
   offen: boolean;
   externeMedienErlaubt: boolean;
-  /** Einzeln freigegebene Embeds ("nur dieses eine laden"), gilt bis zum Reload. */
+  /** Einzeln freigegebene Embeds ("nur dieses eine laden"), gilt für diesen Besuch (Tab). */
   einzelfreigaben: Set<EmbedId>;
   darfLaden: (id: EmbedId) => boolean;
   alleAkzeptieren: () => void;
@@ -69,11 +76,32 @@ function lesen(): StoredConsent | null {
     const wert = JSON.parse(roh) as StoredConsent;
     // Bei geänderter Version verfällt die alte Einwilligung bewusst.
     if (wert.version !== CONSENT_VERSION) return null;
+    // Älter als GUELTIG_TAGE (oder ohne Zeitpunkt): erneut fragen.
+    const alter = Date.now() - new Date(wert.zeitpunkt ?? 0).getTime();
+    if (!(alter >= 0 && alter < GUELTIG_TAGE * 24 * 60 * 60 * 1000)) return null;
     return wert;
   } catch {
     // Privater Modus oder blockierter Speicher: wie "noch nicht entschieden"
     // behandeln — im Zweifel wird nichts geladen.
     return null;
+  }
+}
+
+function besuchLesen(): Set<EmbedId> {
+  try {
+    const roh = window.sessionStorage.getItem(BESUCH_KEY);
+    return new Set(roh ? (JSON.parse(roh) as EmbedId[]) : []);
+  } catch {
+    return new Set();
+  }
+}
+
+function besuchSchreiben(ids: Set<EmbedId>) {
+  try {
+    if (ids.size === 0) window.sessionStorage.removeItem(BESUCH_KEY);
+    else window.sessionStorage.setItem(BESUCH_KEY, JSON.stringify([...ids]));
+  } catch {
+    // Nicht speicherbar: Die Freigabe gilt dann nur für diese Seite.
   }
 }
 
@@ -93,6 +121,7 @@ export function ConsentProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     setGespeichert(lesen());
+    setEinzelfreigaben(besuchLesen());
     setBereit(true);
   }, []);
 
@@ -115,11 +144,16 @@ export function ConsentProvider({ children }: { children: ReactNode }) {
     // Widerruf aber keine Cookies mehr; die vorhandenen werden gelöscht.
     disableGoogleAnalytics();
     setEinzelfreigaben(new Set());
+    besuchSchreiben(new Set());
     setzen(false);
   }, [setzen]);
 
   const einmaligLaden = useCallback((id: EmbedId) => {
-    setEinzelfreigaben((vorher) => new Set(vorher).add(id));
+    setEinzelfreigaben((vorher) => {
+      const neu = new Set(vorher).add(id);
+      besuchSchreiben(neu);
+      return neu;
+    });
   }, []);
 
   const externeMedienErlaubt = gespeichert?.externeMedien === true;
